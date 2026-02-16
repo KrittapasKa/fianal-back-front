@@ -1,26 +1,604 @@
+/* ===== Google Fonts — ฟอนต์สไตล์ Doodle ===== */
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;500;600;700&family=Coming+Soon&display=swap');
+
 @import "tailwindcss";
 
+/* ===== ตัวแปร CSS — Doodle Theme ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #2d2d2d;
+  --ink-light: #5a5a5a;
+  --ink-faint: #aaa;
+  --paper: #fffef9;
+  --paper-cream: #fdf8ee;
+  --paper-lines: #ddd8cc;
+  --paper-shadow: #ccc7b8;
+  --highlight-yellow: #fff9c4;
+  --highlight-blue: #e3f2fd;
+  --highlight-pink: #fce4ec;
+  --highlight-green: #e8f5e9;
+  --danger: #e74c3c;
+  --danger-bg: #fdecea;
+  --success: #27ae60;
+  --font-doodle: 'Architects Daughter', cursive;
+  --font-hand: 'Caveat', cursive;
+  --font-body: 'Coming Soon', cursive;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===== Base ===== */
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  /* พื้นหลังกระดาษเส้นตาราง */
+  background-image:
+    linear-gradient(var(--paper-lines) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-lines) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 14px 14px;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ===== ขอบ Doodle — ใช้ border-radius ไม่สม่ำเสมอ ===== */
+.doodle-box {
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: var(--paper);
+  position: relative;
+}
+
+/* ===== Page Container ===== */
+.page-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ===== Page Header ===== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  /* เส้นใต้แบบ doodle — เส้นหยัก */
+  border-bottom: 3px solid var(--ink);
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='8'%3E%3Cpath d='M0,4 Q10,0 20,4 T40,4 T60,4 T80,4 T100,4 T120,4 T140,4 T160,4 T180,4 T200,4 T220,4 T240,4 T260,4 T280,4 T300,4 T320,4 T340,4 T360,4 T380,4 T400,4' stroke='%232d2d2d' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") 0 0 100% 0 / 0 0 3px 0 stretch;
+}
+
+.page-title {
+  font-family: var(--font-hand);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.1;
+  position: relative;
+  display: inline-block;
+}
+
+/* วงกลม doodle รอบ title */
+.page-title::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -12px;
+  right: -12px;
+  bottom: -4px;
+  border: 2.5px solid var(--ink);
+  border-radius: 68% 32% 70% 30% / 40% 55% 45% 60%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.page-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-faint);
+  margin: 0.3rem 0 0;
+}
+
+/* ===== Buttons — ปุ่ม Doodle ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.3rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  font-family: var(--font-doodle);
+  font-size: 1.05rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  background: var(--paper);
+  color: var(--ink);
+  position: relative;
+}
+
+/* เงาแบบ doodle — offset ทึบ */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 100%;
+  height: 100%;
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  z-index: -1;
+  opacity: 0.12;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background: #1a1a1a;
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--paper-cream);
+  border-style: dashed;
+}
+
+.btn-secondary:hover {
+  background: var(--highlight-yellow);
+}
+
+.btn-edit {
+  font-size: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border-width: 2px;
+  background: var(--highlight-blue);
+  border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+}
+
+.btn-edit:hover {
+  background: #bbdefb;
+}
+
+.btn-delete {
+  font-size: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border-width: 2px;
+  background: var(--highlight-pink);
+  border-color: var(--danger);
+  color: var(--danger);
+  border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+}
+
+.btn-delete::after {
+  border-color: var(--danger);
+}
+
+.btn-delete:hover {
+  background: #f8bbd0;
+}
+
+/* ===== Table — ตาราง Doodle ===== */
+.table-container {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ลายเส้นแรเงา doodle มุมขวาล่าง */
+.table-container::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background: repeating-linear-gradient(-45deg,
+      transparent,
+      transparent 4px,
+      var(--ink) 4px,
+      var(--ink) 4.5px);
+  opacity: 0.06;
+  pointer-events: none;
+  border-radius: 0 0 8px 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  border-bottom: 2.5px solid var(--ink);
+  background: var(--highlight-yellow);
+}
+
+.table th {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-family: var(--font-doodle);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  position: relative;
+}
+
+/* doodle underline ใต้ th */
+.table th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='4'%3E%3Cpath d='M0,2 Q5,0 10,2 T20,2 T30,2 T40,2 T50,2 T60,2 T70,2 T80,2 T90,2 T100,2' stroke='%232d2d2d' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") repeat-x;
+  opacity: 0.5;
+}
+
+.table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  border-bottom: 1.5px dashed var(--paper-lines);
+}
+
+.table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--highlight-yellow);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(253, 248, 238, 0.5);
+}
+
+.table tbody tr:nth-child(even):hover {
+  background: var(--highlight-yellow);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.name-cell {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--ink) !important;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+  font-family: var(--font-doodle);
+  font-size: 0.88rem;
+  background: var(--highlight-green);
+  color: var(--ink);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.table-footer {
+  padding: 0.65rem 1rem;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  border-top: 1.5px dashed var(--paper-lines);
+  font-family: var(--font-body);
+}
+
+/* ===== Card / Form — กล่อง Doodle ===== */
+.card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding: 2rem;
+  position: relative;
+}
+
+/* ลายเส้นแรเงา doodle มุมซ้ายบน */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50px;
+  height: 50px;
+  background: repeating-linear-gradient(45deg,
+      transparent,
+      transparent 4px,
+      var(--ink) 4px,
+      var(--ink) 4.5px);
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* ลายเส้นแรเงา doodle มุมขวาล่าง */
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 50px;
+  height: 50px;
+  background: repeating-linear-gradient(-45deg,
+      transparent,
+      transparent 4px,
+      var(--ink) 4px,
+      var(--ink) 4.5px);
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group:first-child {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-family: var(--font-doodle);
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+}
+
+/* ลูกศร doodle ก่อน label */
+.form-label::before {
+  content: '→ ';
+  color: var(--ink-faint);
+}
+
+.required {
+  color: var(--danger);
+  font-weight: bold;
+}
+
+.form-input {
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--ink);
+  border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--paper-cream);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.form-input:focus {
+  background: var(--highlight-yellow);
+  border-width: 3px;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.08);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  /* เส้นแบ่ง doodle */
+  border-top: 2px dashed var(--paper-lines);
+}
+
+/* ===== Alert ===== */
+.alert {
+  padding: 0.85rem 1.1rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.alert-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* doodle X mark ที่มุม */
+.alert-error::before {
+  content: '✗';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--danger);
+  background: var(--paper);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--danger);
+  border-radius: 50%;
+}
+
+/* ===== States ===== */
+.loading {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--ink-faint);
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+}
+
+/* Doodle loading animation */
+.loading::after {
+  content: ' ✎...';
+  animation: doodle-blink 1.5s infinite;
+}
+
+@keyframes doodle-blink {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--ink-faint);
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  /* วงกลม doodle รอบ empty state */
+  border: 2.5px dashed var(--paper-lines);
+  border-radius: 68% 32% 70% 30% / 40% 55% 45% 60%;
+  max-width: 400px;
+  margin: 2rem auto;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== Doodle Decorations (ใช้ใน page components) ===== */
+.doodle-star {
+  display: inline-block;
+  font-size: 1.4rem;
+  animation: doodle-wiggle 3s ease-in-out infinite;
+}
+
+@keyframes doodle-wiggle {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(5deg);
+  }
+
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+.doodle-arrow {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--ink-faint);
+}
+
+.doodle-underline {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--ink-faint);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.doodle-circle {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  border-radius: 68% 32% 70% 30% / 40% 55% 45% 60%;
+  padding: 0.2rem 0.6rem;
+}
+
+/* ===== Scrollbar — minimal ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--paper-shadow);
+  border-radius: 3px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .page-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .empty-state {
+    border-radius: 50%;
+  }
 }
